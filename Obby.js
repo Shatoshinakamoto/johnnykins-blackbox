@@ -45,7 +45,7 @@ function generateRandomString(length) {
      * @param {Object} config - The configuration object
      * @returns {string} - The remapped variable name
      */
-remapVariable = (name, config) => {
+const remapVariable = (name, config) => {
   if (config) {
     if (config.variables && config.variables.hasOwnProperty(name)) {
       return config.variables[name];
@@ -278,7 +278,7 @@ class Run {
             //console.log('Test:',process.env[config.envVars[key].name],'\n', config.envVars[key].value);
           });
         
-          fs3.writeFileSync('config.json', JSON.stringify(config, null, 2));
+          // Config is used internally only — no need to write to disk
         
           traverse(ast, {
             Identifier(path) {

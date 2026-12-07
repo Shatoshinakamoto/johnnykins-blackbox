@@ -42,9 +42,11 @@ class pObby {
         this.#privateObject.getRun().break();
         console.log('Rotating Obby import!');
         this.#Obbied = this.#obfuscateCode(this.#TheFile);
-        fs3.writeFileSync(path.join(__dirname, 'Obbiefed.js'), this.#Obbied, 'utf-8');
-        const { Run } = require(path.join(__dirname, 'Obbiefed.js'));
-        fs3.rmSync(path.join(__dirname, 'Obbiefed.js'));
+        const obbiefedPath = path.join(__dirname, 'Obbiefed.js');
+        fs3.writeFileSync(obbiefedPath, this.#Obbied, 'utf-8');
+        delete require.cache[require.resolve(obbiefedPath)];
+        const { Run } = require(obbiefedPath);
+        fs3.rmSync(obbiefedPath);
         //We now have a private sub class! Thanks to the Johnnykins! Johnathan Edward Brown, August 17, 2024 1:32 AM Eastern Daylight Savings Timezone
         this.#privateObject = this.#generatePrivateSubClass(this.#serverFile, this.#timing, Run, this.#useEnv);
         this.#timeOut = setTimeout(() => {

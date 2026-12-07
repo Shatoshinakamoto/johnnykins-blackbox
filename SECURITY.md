@@ -2,19 +2,20 @@
 
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
-
 | Version | Supported          |
 | ------- | ------------------ |
-| 1.0.1   | :white_check_mark: |
-| 1.0.0   | :white_check_mark: |
-| < 0.0   | :x:                |
+| 1.1.x   | :white_check_mark: |
+| < 1.1   | :x:                |
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
+If you discover a security vulnerability in johnnykins-blackbox, please report it responsibly:
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+1. **Do not** open a public GitHub issue for security vulnerabilities.
+2. Email the maintainer or open a private security advisory on this repository.
+3. Include a description of the vulnerability, steps to reproduce, and any potential impact.
+4. You can expect an initial response within 72 hours.
+
+## Security Considerations
+
+This package provides **obfuscation**, not encryption or cryptographic security. It is designed to make static analysis harder, not impossible. Please review the Security Notes section in the README before using this in production.
